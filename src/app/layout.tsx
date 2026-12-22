@@ -13,6 +13,7 @@ import {
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -224,6 +225,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <ChatLazy enabled />
         {process.env.VERCEL === "1" && <Analytics />}
+        {process.env.VERCEL === "1" && (
+          // Microsoft Clarity (heatmaps & session recordings). Next injects it into <head>.
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zwzez4toza");`}
+          </Script>
+        )}
       </body>
     </html>
   );
