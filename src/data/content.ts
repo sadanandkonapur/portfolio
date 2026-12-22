@@ -11,8 +11,6 @@ export const site = {
   url: "https://www.sadanandk.in",
   resumeWebsite: "https://sadanandk.in",
   email: "koonapursadanand@gmail.com",
-  phone: "[removed]",
-  phoneDisplay: "[removed]",
   location: "Hyderabad, India",
   role: "Full Stack Developer",
   avatar: "" as string,
@@ -246,8 +244,6 @@ export const contact = {
   subcopy:
     "Open to internships, entry-level roles, and full stack or AI application opportunities.",
   email: site.email,
-  phone: site.phone,
-  phoneDisplay: site.phoneDisplay,
   linkedin: site.socials.linkedin,
   github: site.socials.github,
 } as const;
@@ -289,12 +285,12 @@ export const faqs = [
   {
     question: "Is Sadanand Konapur open to new roles?",
     answer:
-      "Yes. He is open to internships and entry-level roles in India and for US remote work. Recruiters can email koonapursadanand@gmail.com or call [removed].",
+      "Yes. He is open to internships and entry-level roles in India and for US remote work. Recruiters can email koonapursadanand@gmail.com.",
   },
   {
     question: "How can a recruiter contact Sadanand Konapur or download his résumé?",
     answer:
-      "Email koonapursadanand@gmail.com, call [removed], or connect on LinkedIn at linkedin.com/in/sadanandkonapur. The résumé is available as a PDF at /resume.pdf, and a readable version is at /resume.",
+      "Email koonapursadanand@gmail.com or connect on LinkedIn at linkedin.com/in/sadanandkonapur. The résumé is available as a PDF at /resume.pdf, and a readable version is at /resume.",
   },
 ] as const;
 
@@ -329,7 +325,6 @@ Summary: ${summary}
 Status: Open to internships & entry-level roles | India + US remote
 Location: Hyderabad, India
 Email: koonapursadanand@gmail.com
-Phone: [removed]
 GitHub: github.com/sadanandkonapur
 LinkedIn: linkedin.com/in/sadanandkonapur
 Website listed on résumé: sadanandk.in

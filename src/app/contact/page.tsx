@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Sadanand Konapur, Full Stack Developer in Hyderabad, by email at koonapursadanand@gmail.com, phone, LinkedIn, GitHub, or the contact form.",
+    "Contact Sadanand Konapur, Full Stack Developer in Hyderabad, by email at koonapursadanand@gmail.com, LinkedIn, GitHub, or the contact form.",
   alternates: { canonical: "/contact" },
 };
 

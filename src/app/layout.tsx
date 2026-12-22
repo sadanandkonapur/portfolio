@@ -118,7 +118,6 @@ const jsonLd = {
       description: summary,
       url: site.url,
       email: site.email,
-      telephone: site.phone,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Hyderabad",

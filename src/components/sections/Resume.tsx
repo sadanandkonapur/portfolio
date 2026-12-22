@@ -7,7 +7,7 @@ import {
   summary,
 } from "@/data/content";
 import { Section } from "@/components/ui/Section";
-import { Download, Mail, Phone, Printer } from "lucide-react";
+import { Download, Mail, Printer } from "lucide-react";
 import Link from "next/link";
 import { PrintButton } from "./PrintButton";
 
@@ -46,11 +46,6 @@ export function Resume() {
           <p className="resume-role">{site.role}</p>
           <ul className="resume-contact">
             <li>{site.location}</li>
-            <li>
-              <a href={`tel:${site.phone}`}>
-                <Phone size={14} aria-hidden /> {site.phoneDisplay}
-              </a>
-            </li>
             <li>
               <a href={`mailto:${site.email}`}>
                 <Mail size={14} aria-hidden /> {site.email}

@@ -31,7 +31,7 @@ const educationAnswer = education
   .map((item) => `${item.degree}, ${item.school} (${item.period})`)
   .join("\n");
 
-const contactAnswer = `You can contact Sadanand by email at ${site.email} or by phone at ${site.phoneDisplay}.
+const contactAnswer = `You can contact Sadanand by email at ${site.email}.
 LinkedIn: ${site.socials.linkedin}
 GitHub: ${site.socials.github}
 Résumé: ${site.resumePage}`;
@@ -65,7 +65,7 @@ const topics: Topic[] = [
   {
     keywords: /\b(open|available|availability|hire|hiring|roles?|jobs?|internship|internships|opportunit(?:y|ies))\b/,
     answer: () =>
-      `Yes. Sadanand is open to internships and entry-level roles in India and for US remote work.\n\nEmail: ${site.email}\nPhone: ${site.phoneDisplay}`,
+      `Yes. Sadanand is open to internships and entry-level roles in India and for US remote work.\n\nEmail: ${site.email}`,
   },
   {
     keywords: /\b(experience|worked|working|current role|bbetter|company|employer|intern)\b/,

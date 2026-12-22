@@ -20,7 +20,6 @@ export function GET() {
     `- Role: ${site.role}`,
     `- Location: ${site.location}`,
     `- Email: ${site.email}`,
-    `- Phone: ${site.phoneDisplay}`,
     `- LinkedIn: ${site.socials.linkedin}`,
     `- GitHub: ${site.socials.github}`,
     `- Website listed on résumé: ${site.resumeWebsite}`,

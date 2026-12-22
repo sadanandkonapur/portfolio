@@ -4,7 +4,7 @@ import { contact } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import { Check, Copy, Mail, Phone } from "lucide-react";
+import { Check, Copy, Mail } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 export function Contact() {
@@ -82,15 +82,6 @@ export function Contact() {
                 >
                   <Mail className="h-4 w-4 text-accent" aria-hidden />
                   {contact.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${contact.phone}`}
-                  className="inline-flex items-center gap-2 font-medium transition hover:text-accent"
-                >
-                  <Phone className="h-4 w-4 text-accent" aria-hidden />
-                  {contact.phoneDisplay}
                 </a>
               </li>
               <li>
