@@ -6,7 +6,9 @@
 export const site = {
   name: "Sadanand Konapur",
   shortName: "Sadanand",
-  url: "https://sadanand.tech",
+  // Must be the live domain exactly as it serves pages (sadanandk.in redirects to www),
+  // or Search Console rejects sitemap URLs and canonical tags point elsewhere.
+  url: "https://www.sadanandk.in",
   resumeWebsite: "https://sadanandk.in",
   email: "koonapursadanand@gmail.com",
   phone: "[removed]",

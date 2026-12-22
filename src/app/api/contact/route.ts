@@ -80,12 +80,44 @@ export async function POST(request: Request) {
       return Response.json({ ok: true });
     }
 
-    return Response.json(
-      {
-        error: `Form delivery is not configured. Email ${site.email} directly.`,
+    const origin = new URL(request.url).origin;
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Referer: `${origin}/contact`,
+        Origin: origin,
       },
-      { status: 503 },
-    );
+      signal: AbortSignal.timeout(55_000),
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _replyto: email,
+        _subject: `Portfolio message from ${name}`,
+        _template: "table",
+        _captcha: "false",
+      }),
+    });
+    const result = (await res.json().catch(() => ({}))) as {
+      success?: string | boolean;
+      message?: string;
+    };
+
+    if (!res.ok || String(result.success) !== "true") {
+      const needsActivation = /activation/i.test(result.message ?? "");
+      return Response.json(
+        {
+          error: needsActivation
+            ? `The contact form is waiting for email activation. Please email ${site.email} directly for now.`
+            : `Could not send message. Please email ${site.email} directly.`,
+        },
+        { status: 502 },
+      );
+    }
+
+    return Response.json({ ok: true });
   } catch {
     return Response.json(
       { error: "Could not send message. Please try again later." },

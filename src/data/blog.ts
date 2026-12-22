@@ -4,9 +4,6 @@
  * To add a post: copy an object below, give it a unique `slug` (used in the URL,
  * /blog/<slug>), and write the body as a list of blocks. Set `draft: true` to keep
  * a post out of the site, sitemap and llms.txt until it's ready.
- *
- * TODO: the two starter posts are drafted from the résumé — review and rewrite
- * them in your own words before publishing.
  */
 
 export type PostBlock =
@@ -29,95 +26,115 @@ export type Post = {
 
 const posts: Post[] = [
   {
-    slug: "meta-ads-vs-shopify-revenue-utm-attribution",
-    title: "Comparing Meta Ads spend with real Shopify revenue using UTM attribution",
+    slug: "my-journey-into-full-stack-development",
+    title: "My Journey into Full Stack Development: Learning, Building and Exploring Technology",
     excerpt:
-      "Ad platforms report their own conversions. Here’s how I joined Meta Ads data with Shopify orders through UTM parameters to see what campaigns actually earn.",
+      "Every developer starts somewhere. For me, the journey has been about learning new technologies, trying different ideas, building projects and understanding how things work in the real world.",
     date: "2026-12-22",
-    tags: ["Next.js", "Meta Ads API", "Shopify Admin API", "UTM Attribution"],
+    tags: ["Full Stack", "Next.js", "AI", "Learning"],
     body: [
       {
         type: "p",
-        text: "Every ad platform reports its own conversions, and those numbers rarely match what the store actually sold. At BBetter I built a Next.js dashboard that puts Meta Ads metrics next to Shopify revenue so the team can judge campaigns on real orders.",
+        text: "Every developer starts somewhere. For me, the journey has been about learning new technologies, trying different ideas, building projects and understanding how things work in the real world.",
       },
-      { type: "h2", text: "The two data sources" },
+      {
+        type: "p",
+        text: "I started my journey with an interest in technology and software development. As I continued learning, I became more interested in building web applications and exploring how different technologies work together.",
+      },
+      { type: "h2", text: "From Learning to Building" },
+      {
+        type: "p",
+        text: "During my learning journey, I explored programming languages and technologies like Python, JavaScript, React and Next.js. Initially, understanding how everything connected was challenging, but working on practical projects helped me improve my understanding.",
+      },
+      {
+        type: "p",
+        text: "I slowly started moving beyond just learning concepts and began applying them to real-world projects.",
+      },
+      { type: "h2", text: "My Experience as a Full Stack Developer Intern" },
+      {
+        type: "p",
+        text: "Currently, I am working as a Full Stack Developer Intern at BBetter. This experience has given me an opportunity to work on practical development tasks and understand how technology is used to solve business problems.",
+      },
+      {
+        type: "p",
+        text: "Some of the areas I have worked on include:",
+      },
       {
         type: "ul",
         items: [
-          "Meta Ads API: spend, impressions, clicks, CPC, CPM, frequency and the platform’s own ROAS, per campaign and per day.",
-          "Shopify Admin API: orders with their totals and the landing-site URL the customer arrived on.",
+          "Developing analytics dashboards using Next.js.",
+          "Integrating Meta Ads API and Shopify Admin API.",
+          "Working with advertising metrics like CPC, CPM, frequency and ROAS.",
+          "Building automation workflows using n8n and Google Sheets.",
+          "Developing websites using Next.js and WordPress REST API.",
+          "Working with Google Apps Script for business analytics automation.",
         ],
       },
       {
         type: "p",
-        text: "The link between them is the UTM parameters on each ad’s destination URL. If every ad uses a consistent utm_campaign value, an order’s landing URL tells you which campaign brought the customer in.",
+        text: "One important thing I have understood is that development is not just about writing code. It is also about understanding the problem, finding the right approach and creating something useful.",
       },
-      { type: "h2", text: "Joining them" },
+      { type: "h2", text: "Exploring AI and Building Projects" },
       {
-        type: "code",
-        language: "ts",
-        code: `function campaignFromOrder(order: { landing_site?: string }) {
-  if (!order.landing_site) return null;
-  const url = new URL(order.landing_site, "https://store.example");
-  return url.searchParams.get("utm_campaign");
-}`,
+        type: "p",
+        text: "Along with web development, I have also been exploring Artificial Intelligence and its applications.",
       },
       {
         type: "p",
-        text: "Group Shopify revenue by that campaign key, group Meta spend by the same key, and divide. The result is a store-side ROAS you can compare week over week with the number Meta reports.",
+        text: "One of my projects is an AI Voice Assistant built using Python, LangChain, speech recognition and LLM integration. The idea behind this project was to create an assistant that allows users to interact with AI through voice.",
       },
-      { type: "h2", text: "What I’d tell myself at the start" },
+      {
+        type: "p",
+        text: "I am also working on HireDesk, an AI-powered recruitment management platform. The goal is to make recruitment processes easier through features like resume parsing, candidate-job matching and recruitment tracking.",
+      },
+      {
+        type: "p",
+        text: "Working on these projects has helped me explore new technologies and understand how AI can be integrated into practical applications.",
+      },
+      { type: "h2", text: "Learning Beyond Development" },
+      {
+        type: "p",
+        text: "Apart from coding, I also enjoy being part of technical communities.",
+      },
+      {
+        type: "p",
+        text: "I am a Core Member of the AWS Cloud Club at MLRITM, where I support workshops and hands-on sessions related to cloud computing.",
+      },
+      {
+        type: "p",
+        text: "I am also part of the GeeksforGeeks Campus Chapter, contributing to technical events, coding contests and DSA practice sessions.",
+      },
+      {
+        type: "p",
+        text: "These experiences have helped me learn from others, participate in technical activities and improve my teamwork skills.",
+      },
+      { type: "h2", text: "What I Have Learned So Far" },
+      {
+        type: "p",
+        text: "My journey has taught me a few important things:",
+      },
       {
         type: "ul",
         items: [
-          "Agree on a UTM naming convention before launching campaigns. Fixing it afterwards means mapping tables.",
-          "Expect orders with no UTM data (direct visits, cleared links), and show them as their own row instead of hiding them.",
-          "Cache API responses. Both APIs rate-limit, and a dashboard reload shouldn’t refetch a month of data.",
+          "Learning becomes easier when you start building things.",
+          "Real-world projects teach you things that tutorials sometimes cannot.",
+          "Debugging is an important part of becoming a better developer.",
+          "Exploring new technologies helps you think differently.",
+          "It is okay not to know everything. What matters is the willingness to learn.",
         ],
       },
+      { type: "h2", text: "What’s Next?" },
       {
         type: "p",
-        text: "The same approach later extended to Google Ads with only a new fetcher. The join on campaign key stayed the same.",
-      },
-    ],
-  },
-  {
-    slug: "headless-cms-nextjs-wordpress-rest-api",
-    title: "Building a headless CMS site with Next.js and the WordPress REST API",
-    excerpt:
-      "Keep WordPress for editing, use Next.js for the site. Notes on Custom Post Types, fetching content, and keeping pages fast.",
-    date: "2026-12-10",
-    tags: ["Next.js", "WordPress REST API", "Headless CMS"],
-    body: [
-      {
-        type: "p",
-        text: "Content editors know WordPress, and developers want a modern front end. A headless setup gives both: WordPress stores and edits the content, and a Next.js site fetches it over the REST API and renders it.",
-      },
-      { type: "h2", text: "Custom Post Types for structured content" },
-      {
-        type: "p",
-        text: "Instead of putting everything into posts and pages, register Custom Post Types for each kind of content (for example services or case studies) and enable show_in_rest so they appear under /wp-json/wp/v2/.",
-      },
-      {
-        type: "code",
-        language: "ts",
-        code: `const res = await fetch(
-  \`\${process.env.WP_URL}/wp-json/wp/v2/services?_embed\`,
-);
-const services = await res.json();`,
-      },
-      { type: "h2", text: "Things worth getting right" },
-      {
-        type: "ul",
-        items: [
-          "Use _embed to get featured images and authors in the same request instead of one call per item.",
-          "Render WordPress HTML carefully. Sanitize it, or map known blocks to your own components.",
-          "Build pages statically and revalidate them, so a slow WordPress host doesn’t slow down every visit.",
-        ],
+        text: "I believe I still have a lot to learn and explore. I want to continue improving my development skills, work on meaningful projects, explore AI and build solutions that solve real-world problems.",
       },
       {
         type: "p",
-        text: "Editors keep the dashboard they’re used to, and the public site stays fast and fully under the front end’s control.",
+        text: "This is just one part of my journey, and I am excited about what comes next.",
+      },
+      {
+        type: "p",
+        text: "Keep learning. Keep building. Keep growing.",
       },
     ],
   },

@@ -1,4 +1,4 @@
-# sadanand.tech
+# sadanandk.in
 
 Personal portfolio for **Sadanand Konapur** — Generative AI / AI-ML engineer.
 
@@ -59,13 +59,13 @@ npm run start    # serve production build
 npm run lint     # ESLint
 ```
 
-## Deploy to Vercel (replace sadanand.tech)
+## Deploy to Vercel (www.sadanandk.in)
 
 1. Push this repo to GitHub.
 2. Import the project in [Vercel](https://vercel.com).
 3. Add env vars from `.env.example` in **Project → Settings → Environment Variables**.
 4. Deploy.
-5. In Vercel → **Domains**, add `sadanand.tech` and `www.sadanand.tech`.
+5. In Vercel → **Domains**, add `sadanandk.in` and `www.sadanandk.in` (www is primary; `site.url` in `content.ts` must match it).
 6. At your DNS provider, point the domain to Vercel (A/CNAME records Vercel shows).
 7. Replace `public/resume.pdf` with your real resume before going live.
 

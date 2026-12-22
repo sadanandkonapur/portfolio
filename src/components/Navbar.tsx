@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { ThemeToggle } from "./ui/ThemeToggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -73,7 +72,6 @@ export function Navbar() {
             ))}
         </ul>
         <div className="nav-actions">
-          <ThemeToggle />
           <Link href="/contact" className="action ink" onClick={() => setOpen(false)}>
             Get in touch <ArrowUpRight size={16} />
           </Link>

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@custom-variant dark (&:is(.dark *));
 
 :root {
   --grid-line: rgba(33, 73, 237, 0.07);
@@ -16,21 +15,6 @@
   --danger: #b63523;
   --shadow-soft: 0 18px 60px #11152220;
 }
-.dark {
-  --grid-line: rgba(156, 178, 255, 0.1);
-  --background: #0b0e17;
-  --foreground: #f4f6fb;
-  --muted: #b4bbcc;
-  --card: #151b2b;
-  --border: #2c3650;
-  --border-strong: #465575;
-  --accent: #9db4ff;
-  --accent-soft: #1d2a52;
-  --ink-blue: #3d63f5;
-  --success: #64dca3;
-  --danger: #ff9683;
-  --shadow-soft: 0 18px 60px #0008;
-}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -46,11 +30,11 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 84px;
 }
 body {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: 0;
   line-height: 1.6;
   background-color: var(--background);
@@ -120,7 +104,7 @@ button {
   align-items: center;
 }
 .navigation {
-  height: 82px;
+  height: 68px;
   justify-content: space-between;
   gap: 16px;
 }
@@ -132,8 +116,8 @@ button {
 }
 .brand-logo {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   background: transparent;
 }
@@ -154,7 +138,7 @@ h4 {
   gap: clamp(20px, 2.65vw, 44px);
   margin-left: auto;
   margin-right: clamp(12px, 3vw, 46px);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -204,13 +188,13 @@ h4 {
   white-space: nowrap;
 }
 .action {
-  min-height: 49px;
-  padding: 0 21px;
+  min-height: 44px;
+  padding: 0 20px;
   border-radius: 999px;
 }
 .nav-actions .action {
-  min-height: 42px;
-  padding: 0 18px;
+  min-height: 38px;
+  padding: 0 16px;
 }
 .ink {
   color: var(--background);
@@ -252,7 +236,7 @@ h4 {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 3%;
-  padding-block: clamp(56px, 5vw, 84px) clamp(62px, 5.6vw, 94px);
+  padding-block: clamp(40px, 4vw, 64px) clamp(44px, 4.4vw, 72px);
 }
 .availability {
   gap: 7px;
@@ -274,21 +258,21 @@ h4 {
   margin-inline: 9px;
 }
 .intro h1 {
-  font-size: clamp(64px, 7.6vw, 106px);
+  font-size: clamp(44px, 5vw, 68px);
   line-height: 0.98;
   letter-spacing: -0.035em;
   font-weight: 600;
-  margin: 28px 0 24px -0.02em;
+  margin: 22px 0 18px -0.02em;
 }
 .role {
   font-family: var(--font-display);
-  font-size: clamp(23px, 2vw, 30px);
+  font-size: clamp(20px, 1.7vw, 25px);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 .pitch {
-  font-size: clamp(17px, 1.3vw, 19px);
+  font-size: clamp(16px, 1.15vw, 17px);
   color: var(--muted);
   line-height: 1.6;
   max-width: 455px;
@@ -297,7 +281,7 @@ h4 {
 }
 .hero-links {
   gap: 12px;
-  margin-top: 31px;
+  margin-top: 26px;
   flex-wrap: wrap;
 }
 .socials {
@@ -380,7 +364,7 @@ h4 {
   border-top: 1px solid var(--border);
 }
 .home-section {
-  padding: 42px 0 72px;
+  padding: 36px 0 60px;
 }
 .section-heading,
 .footer {
@@ -391,7 +375,7 @@ h4 {
 .home-section h2,
 .page-section > h2,
 .project-detail h2 {
-  font-size: clamp(32px, 3vw, 44px);
+  font-size: clamp(22px, 1.9vw, 28px);
   line-height: 1.12;
   letter-spacing: -0.025em;
   font-weight: 600;
@@ -410,7 +394,7 @@ h4 {
 }
 .project-card-top {
   justify-content: space-between;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 .project-card-top .caption,
 .project-detail-index .caption {
@@ -419,19 +403,19 @@ h4 {
 .project-number {
   display: inline-grid;
   place-items: center;
-  min-width: 48px;
-  height: 48px;
-  padding-inline: 10px;
-  border-radius: 14px;
+  min-width: 42px;
+  height: 42px;
+  padding-inline: 9px;
+  border-radius: 12px;
   background: var(--accent-soft);
   color: var(--accent);
   font:
-    650 18px/1 ui-monospace,
+    650 16px/1 ui-monospace,
     Consolas,
     monospace;
 }
 .project-link h3 {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(20px, 1.8vw, 26px);
   margin-bottom: 12px;
 }
 .project-link .tags {
@@ -473,9 +457,9 @@ h4 {
 .project-link {
   display: flex;
   flex-direction: column;
-  padding: 30px 30px 28px;
+  padding: 26px 26px 24px;
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 20px;
   background: color-mix(in srgb, var(--card) 88%, transparent);
   box-shadow: 0 10px 30px rgba(21, 22, 25, 0.04);
   transition:
@@ -580,7 +564,7 @@ h4 {
 .faq-item summary {
   cursor: pointer;
   padding: 18px 36px 18px 0;
-  font-size: clamp(17px, 1.5vw, 21px);
+  font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 580;
   letter-spacing: -0.01em;
 }
@@ -608,8 +592,8 @@ h4 {
   margin-top: 0;
 }
 #resume.page-section > h1 {
-  font-size: clamp(42px, 5vw, 68px);
-  margin-bottom: 28px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin-bottom: 24px;
 }
 .resume-sheet {
   border: 1px solid var(--border);
@@ -626,7 +610,7 @@ h4 {
   border-bottom: 1px solid var(--border);
 }
 .resume-header h2 {
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(26px, 3.2vw, 38px);
   letter-spacing: 0.01em;
   font-weight: 600;
   text-transform: uppercase;
@@ -736,7 +720,7 @@ h4 {
   margin-bottom: 18px;
 }
 .resume-pdf-heading h2 {
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 620;
   letter-spacing: -0.04em;
 }
@@ -847,7 +831,7 @@ h4 {
     padding-inline: 12px;
   }
   .project-link h3 {
-    font-size: 23px;
+    font-size: 20px;
   }
   .resume-entry-head {
     flex-direction: column;
@@ -870,7 +854,11 @@ h4 {
 }
 @media (max-width: 720px) {
   .recruiter-facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .recruiter-facts dd {
+    font-size: 15px;
   }
   .resume-skills > div {
     grid-template-columns: 1fr;
@@ -966,7 +954,7 @@ h4 {
 }
 h3,
 .record h2 {
-  font-size: clamp(21px, 1.6vw, 25px);
+  font-size: clamp(19px, 1.4vw, 22px);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -1006,14 +994,14 @@ h3,
 }
 
 .page-section {
-  padding: clamp(48px, 6vw, 92px) 0 84px;
+  padding: clamp(36px, 4.5vw, 68px) 0 72px;
 }
 .page-section > h1 {
-  font-size: clamp(46px, 6.5vw, 88px);
+  font-size: clamp(32px, 3.8vw, 48px);
   letter-spacing: -0.03em;
   line-height: 1.06;
   font-weight: 600;
-  margin: 0 0 clamp(36px, 4vw, 60px) -0.045em;
+  margin: 0 0 clamp(28px, 3vw, 44px) -0.045em;
 }
 .page-section.secondary {
   padding-top: 0;
@@ -1034,13 +1022,13 @@ h3,
 }
 .project-detail {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 36px;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 30px;
   align-items: start;
-  padding: 36px;
+  padding: 30px;
 }
 .project-detail h2 {
-  font-size: clamp(28px, 2.5vw, 36px);
+  font-size: clamp(22px, 2vw, 28px);
 }
 .project-detail .summary {
   margin: 18px 0 24px;
@@ -1051,11 +1039,11 @@ h3,
   gap: 8px;
 }
 .tags li {
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: 99px;
   background: var(--card);
   border: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 13px;
 }
 .bio {
   display: grid;
@@ -1064,7 +1052,7 @@ h3,
 }
 .bio p {
   font-family: var(--font-display);
-  font-size: clamp(19px, 1.6vw, 24px);
+  font-size: clamp(17px, 1.4vw, 21px);
   line-height: 1.55;
   letter-spacing: -0.01em;
   margin-bottom: 18px;
@@ -1087,7 +1075,7 @@ h3,
   border-radius: 20px;
 }
 #contact .prose-narrow {
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: clamp(19px, 1.7vw, 24px);
   letter-spacing: -0.04em;
   line-height: 1.4;
   max-width: 26ch;
@@ -1187,7 +1175,7 @@ h3,
     grid-template-columns: 1.15fr 1fr;
   }
   .intro h1 {
-    font-size: 8.8vw;
+    font-size: 7.4vw;
   }
   .hero-links .action {
     font-size: 13px;
@@ -1225,7 +1213,7 @@ h3,
     gap: 36px;
   }
   .intro h1 {
-    font-size: clamp(52px, 16.2vw, 90px);
+    font-size: clamp(38px, 11vw, 52px);
     margin: 24px 0 19px;
   }
   .pitch {
@@ -1250,7 +1238,7 @@ h3,
     font-size: 13px;
   }
   .home-section {
-    padding: 32px 0 46px;
+    padding: 28px 0 40px;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -1288,7 +1276,7 @@ h3,
     width: calc(100% - 32px);
   }
   .home-section h2 {
-    font-size: 25px;
+    font-size: 21px;
   }
   .navigation,
   .nav-actions {
@@ -1300,60 +1288,6 @@ h3,
   .socials a {
     width: 30px;
   }
-}
-.dark .masthead {
-  background: color-mix(in srgb, var(--background) 88%, transparent);
-  border-bottom-color: var(--border);
-}
-.dark .project-link,
-.dark .project-detail,
-.dark .resume-sheet,
-.dark .recruiter-facts > div,
-.dark .faq-item,
-.dark #contact form.glass-card,
-.dark #contact .glass-card {
-  background: linear-gradient(160deg, #192136 0%, #131a2a 100%);
-  border-color: #31405f;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 18px 40px rgba(0, 0, 0, 0.28);
-}
-.dark .project-link:hover {
-  border-color: #6f8cff;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 20px 46px rgba(39, 74, 210, 0.22);
-}
-.dark .project-link,
-.dark .project-detail {
-  border-top: 3px solid #5f7fff;
-}
-.dark .tags li {
-  background: #202b45;
-  border-color: #3a4a6d;
-  color: #e3e8f5;
-}
-.dark .project-number {
-  background: #24345f;
-  color: #b8c8ff;
-}
-.dark .outline-action {
-  border-color: #465575;
-  background: rgba(21, 29, 48, 0.7);
-}
-.dark .faq-item[open] {
-  border-color: #5f7fff;
-}
-.dark .resume-sheet {
-  border-top: 5px solid #6f8cff;
-}
-.dark .home-section,
-.dark .footer,
-.dark .record {
-  border-top-color: #263049;
-}
-.dark .sculpture::before {
-  opacity: 0.7;
 }
 
 @media (max-width: 720px) {
@@ -1384,8 +1318,8 @@ object {
     height: 68px;
   }
   .brand-logo {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
   .menu-trigger {
     width: 44px;
@@ -1435,12 +1369,12 @@ object {
 
 @media (max-width: 720px) {
   .intro h1 {
-    font-size: clamp(48px, 14.5vw, 76px);
+    font-size: clamp(38px, 11vw, 52px);
     line-height: 1;
     letter-spacing: -0.03em;
   }
   .page-section > h1 {
-    font-size: clamp(42px, 12vw, 64px);
+    font-size: clamp(30px, 8.5vw, 38px);
   }
   .hero-links {
     width: 100%;
@@ -1461,7 +1395,7 @@ object {
     border-radius: 18px;
   }
   .recruiter-facts > div {
-    padding: 16px;
+    padding: 14px;
   }
   .footer {
     padding-bottom: calc(104px + env(safe-area-inset-bottom));
@@ -1471,6 +1405,11 @@ object {
   }
 }
 
+@media (max-width: 359px) {
+  .recruiter-facts {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 380px) {
   .wrap {
     width: calc(100% - 28px);
@@ -1523,9 +1462,9 @@ object {
 }
 .post-card {
   display: block;
-  padding: 32px 34px;
+  padding: 26px 28px;
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 20px;
   background: color-mix(in srgb, var(--card) 94%, transparent);
   box-shadow: 0 12px 36px rgba(21, 22, 25, 0.04);
   transition:
@@ -1543,7 +1482,7 @@ object {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  font-size: clamp(24px, 2.3vw, 32px);
+  font-size: clamp(20px, 1.9vw, 26px);
   line-height: 1.2;
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -1561,36 +1500,25 @@ object {
   max-width: 70ch;
   margin: 12px 0 22px;
 }
-.dark .post-card {
-  background: linear-gradient(160deg, #192136 0%, #131a2a 100%);
-  border-color: #31405f;
-  border-top: 3px solid #5f7fff;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 18px 40px rgba(0, 0, 0, 0.28);
-}
-.dark .post-card:hover {
-  border-color: #6f8cff;
-}
 
 .post {
-  max-width: 760px;
+  max-width: 820px;
 }
 .post-back {
   gap: 6px;
   margin-bottom: 28px;
 }
 .post > h1 {
-  font-size: clamp(36px, 4.6vw, 60px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   font-weight: 600;
-  margin: 4px 0 22px;
+  margin: 6px 0 24px;
   text-wrap: balance;
 }
 .post-body {
-  margin-top: 40px;
-  font-size: 18px;
+  margin-top: 36px;
+  font-size: 17px;
   line-height: 1.75;
 }
 .post-body > * + * {
@@ -1598,7 +1526,7 @@ object {
 }
 .post-body h2 {
   margin-top: 1.8em;
-  font-size: clamp(24px, 2.4vw, 30px);
+  font-size: clamp(21px, 2vw, 26px);
   line-height: 1.25;
   letter-spacing: -0.02em;
   font-weight: 600;

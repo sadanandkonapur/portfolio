@@ -7,10 +7,19 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { Check, Copy, Mail, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
 
-export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
+export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [gmailLink, setGmailLink] = useState("");
+
+  const gmailComposeLink = (payload: { name: string; email: string; message: string }) => {
+    const subject = encodeURIComponent("Portfolio inquiry from " + payload.name);
+    const body = encodeURIComponent(
+      payload.message + "\n\n" + payload.name + "\n" + payload.email,
+    );
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${subject}&body=${body}`;
+  };
 
   const copyEmail = async () => {
     try {
@@ -26,6 +35,7 @@ export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
     e.preventDefault();
     setStatus("loading");
     setError("");
+    setGmailLink("");
 
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -38,16 +48,6 @@ export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
     if (!payload.name || !payload.email || !payload.message) {
       setStatus("error");
       setError("Please fill in all fields.");
-      return;
-    }
-
-    if (!deliveryEnabled) {
-      const subject = encodeURIComponent("Portfolio inquiry from " + payload.name);
-      const body = encodeURIComponent(
-        payload.message + "\n\n" + payload.name + "\n" + payload.email,
-      );
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
-      setStatus("idle");
       return;
     }
 
@@ -64,6 +64,7 @@ export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong.");
+      setGmailLink(gmailComposeLink(payload));
     }
   };
 
@@ -181,11 +182,7 @@ export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
               disabled={status === "loading"}
               className="w-full sm:w-auto"
             >
-              {status === "loading"
-                ? "Sending…"
-                : deliveryEnabled
-                  ? "Send message"
-                  : "Open email app"}
+              {status === "loading" ? "Sending…" : "Send message"}
             </Button>
             {status === "ok" && (
               <p className="text-sm text-[var(--success)]" role="status">
@@ -193,9 +190,20 @@ export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
               </p>
             )}
             {status === "error" && (
-              <p className="text-sm text-[var(--danger)]" role="alert">
-                {error}
-              </p>
+              <div className="space-y-2" role="alert">
+                <p className="text-sm text-[var(--danger)]">{error}</p>
+                {gmailLink && (
+                  <a
+                    className="inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+                    href={gmailLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden />
+                    Send this message with Gmail
+                  </a>
+                )}
+              </div>
             )}
           </form>
         </div>

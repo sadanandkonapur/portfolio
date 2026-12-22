@@ -76,7 +76,10 @@ export function ChatWidget({ enabled }: { enabled: boolean }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: nextMessages.map(({ role, content }) => ({ role, content })),
+          messages: nextMessages
+            .filter(({ content }) => content.trim())
+            .slice(-20)
+            .map(({ role, content }) => ({ role, content: content.slice(0, 8000) })),
         }),
       });
 

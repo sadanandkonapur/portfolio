@@ -1,7 +1,6 @@
 import { ChatLazy } from "@/components/chat/ChatLazy";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import {
   education,
   experience,
@@ -99,10 +98,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#101114" },
-  ],
+  themeColor: "#fafaf8",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -208,7 +205,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -221,14 +217,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <ThemeProvider>
           <Navbar />
           <main id="main" className="flex-1">
             {children}
           </main>
           <Footer />
-          <ChatLazy enabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
-        </ThemeProvider>
+          <ChatLazy enabled />
         {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>

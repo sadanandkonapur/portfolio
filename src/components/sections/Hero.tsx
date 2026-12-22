@@ -20,7 +20,6 @@ export function Hero() {
           <span>.</span>
         </h1>
         <p className="role">{hero.roles[0]}</p>
-        <p className="pitch">{hero.pitch}</p>
         <div className="hero-links">
           <a className="action blue" href="#work">
             View projects <ArrowDown size={17} />

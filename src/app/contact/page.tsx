@@ -10,10 +10,6 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <Contact
-      deliveryEnabled={Boolean(
-        process.env.FORMSPREE_FORM_ID || process.env.RESEND_API_KEY,
-      )}
-    />
+    <Contact />
   );
 }

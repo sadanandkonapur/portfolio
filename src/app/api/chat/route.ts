@@ -1,4 +1,5 @@
 import { chat } from "@/data/content";
+import { answerFromPortfolio } from "@/lib/portfolio-answers";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
@@ -10,7 +11,7 @@ const bodySchema = z.object({
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        content: z.string().max(500),
+        content: z.string().max(8000),
       }),
     )
     .min(1)
@@ -24,16 +25,6 @@ export async function POST(request: Request) {
     return Response.json(
       { error: "Too many messages. Please wait a minute and try again." },
       { status: 429 },
-    );
-  }
-
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json(
-      {
-        error:
-          "Chat is not configured yet. Email koonapursadanand@gmail.com instead.",
-      },
-      { status: 503 },
     );
   }
 
@@ -52,6 +43,18 @@ export async function POST(request: Request) {
   const last = parsed.data.messages[parsed.data.messages.length - 1];
   if (!last || last.role !== "user") {
     return Response.json({ error: "Last message must be from the user." }, { status: 400 });
+  }
+
+  const portfolioAnswer = () =>
+    new Response(answerFromPortfolio(last.content), {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return portfolioAnswer();
   }
 
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -93,9 +96,6 @@ export async function POST(request: Request) {
       },
     });
   } catch {
-    return Response.json(
-      { error: "Unable to reach the assistant. Please try again later." },
-      { status: 502 },
-    );
+    return portfolioAnswer();
   }
 }

@@ -5,6 +5,8 @@ import { Rotate3D } from "lucide-react";
 
 const tau = Math.PI * 2;
 const { sin, cos, hypot } = Math;
+/** Auto-rotation speed in radians per second (0.6 ≈ one full turn every 10s). */
+const SPIN_SPEED = 0.6;
 
 // Build a tube along a trefoil. Each ring lies in the plane normal to the curve.
 function createKnot() {
@@ -32,33 +34,163 @@ function createKnot() {
   return points;
 }
 
+const BUCKETS = 32;
+const dotSize = (bucket: number, scale: number) => scale * (0.019 + 0.00069 * bucket);
+const dotLightness = (bucket: number) => 70 - bucket * 1.28;
+const dotAlpha = (bucket: number) => 0.27 + bucket * 0.023;
+
+function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+  };
+  return [f(0), f(8), f(4)];
+}
+
+// Each dot is an instanced quad (faster than GL_POINTS on Windows/ANGLE).
+const VERTEX_SHADER = `
+attribute vec2 a_corner; // quad corner, -1..1
+attribute vec3 a_point;  // per dot: x, y in canvas pixels; z = shading bucket
+uniform vec2 u_res;
+uniform float u_scale;
+uniform vec4 u_colors[${BUCKETS}];
+varying vec4 v_color;
+varying vec2 v_offset;
+varying float v_radius;
+void main() {
+  v_radius = u_scale * (0.019 + 0.00069 * a_point.z) * 0.5;
+  v_offset = a_corner * (v_radius + 1.0);
+  vec2 clip = (a_point.xy + v_offset) / u_res * 2.0 - 1.0;
+  gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+  v_color = u_colors[int(a_point.z)];
+}`;
+
+const FRAGMENT_SHADER = `
+precision mediump float;
+varying vec4 v_color;
+varying vec2 v_offset;
+varying float v_radius;
+void main() {
+  float a = v_color.a * clamp(v_radius - length(v_offset) + 0.5, 0.0, 1.0);
+  if (a <= 0.0) discard;
+  gl_FragColor = vec4(v_color.rgb * a, a);
+}`;
+
+type Draw = (data: Float32Array, w: number, h: number, scale: number) => void;
+
+/** GPU renderer: draws every dot as a round point. Returns null if WebGL is unavailable. */
+function createWebGLDraw(canvas: HTMLCanvasElement): Draw | null {
+  const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: true });
+  const instancing = gl?.getExtension("ANGLE_instanced_arrays");
+  if (!gl || !instancing) return null;
+  const compile = (type: number, source: string) => {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    return shader;
+  };
+  const program = gl.createProgram()!;
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX_SHADER));
+  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT_SHADER));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
+  const colors = new Float32Array(BUCKETS * 4);
+  for (let i = 0; i < BUCKETS; i++) {
+    colors.set([...hslToRgb(228, 0.98, dotLightness(i) / 100), dotAlpha(i)], i * 4);
+  }
+  gl.uniform4fv(gl.getUniformLocation(program, "u_colors"), colors);
+  const res = gl.getUniformLocation(program, "u_res");
+  const scaleLoc = gl.getUniformLocation(program, "u_scale");
+
+  const corner = gl.getAttribLocation(program, "a_corner");
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(corner);
+  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+
+  const point = gl.getAttribLocation(program, "a_point");
+  const pointBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, pointBuffer);
+  gl.enableVertexAttribArray(point);
+  gl.vertexAttribPointer(point, 3, gl.FLOAT, false, 0, 0);
+  instancing.vertexAttribDivisorANGLE(point, 1);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  return (data, w, h, scale) => {
+    gl.viewport(0, 0, w, h);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(res, w, h);
+    gl.uniform1f(scaleLoc, scale);
+    gl.bindBuffer(gl.ARRAY_BUFFER, pointBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    instancing.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP, 0, 4, data.length / 3);
+  };
+}
+
+/** Fallback renderer using the 2D canvas (much slower, but works everywhere). */
+function create2DDraw(canvas: HTMLCanvasElement): Draw | null {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  return (data, w, h, scale) => {
+    ctx.clearRect(0, 0, w, h);
+    let k = 0;
+    for (let bucket = 0; bucket < BUCKETS; bucket++) {
+      const size = dotSize(bucket, scale);
+      ctx.fillStyle =
+        "hsla(228, 98%, " + dotLightness(bucket) + "%, " + dotAlpha(bucket) + ")";
+      ctx.beginPath();
+      for (; k < data.length && data[k + 2] === bucket; k += 3) {
+        ctx.moveTo(data[k] + size / 2, data[k + 1]);
+        ctx.arc(data[k], data[k + 1], size / 2, 0, tau);
+      }
+      ctx.fill();
+    }
+  };
+}
+
 export function Sculpture() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const maybeDraw = createWebGLDraw(canvas) ?? create2DDraw(canvas);
+    if (!maybeDraw) return;
+    const draw: Draw = maybeDraw;
     const points = createKnot();
+    const count = points.length;
+    // Reused every frame: projected x, y, bucket per point, then sorted by bucket
+    // so darker/nearer dots are drawn over lighter/farther ones.
+    const projected = new Float32Array(count * 3);
+    const sorted = new Float32Array(count * 3);
+    const offsets = new Uint32Array(BUCKETS);
     let yaw = -0.23,
       pitch = 0.27;
     let startX = 0,
       startY = 0;
     let frame = 0;
+    let spinning = false;
+    let dragging = false;
+    let onScreen = true;
+    let last = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function render() {
-      if (!ctx) return;
       const w = canvas.width,
         h = canvas.height;
+      if (!w || !h) return;
       const scale = Math.min(w / 8.2, h / 7.9);
-      ctx.clearRect(0, 0, w, h);
       const cy = cos(yaw),
         sy = sin(yaw),
         cp = cos(pitch),
         sp = sin(pitch);
-      const dark = document.documentElement.classList.contains("dark");
-      const buckets: number[][] = Array.from({ length: 32 }, () => []);
-      for (const p of points) {
+      offsets.fill(0);
+      for (let i = 0; i < count; i++) {
+        const p = points[i];
         const x = p.x * cy + p.z * sy;
         const depth = p.z * cy - p.x * sy;
         const y = p.y * cp - depth * sp;
@@ -67,33 +199,53 @@ export function Sculpture() {
         const light = (p.ny * cp - (p.nz * cy - p.nx * sy) * sp) * 0.18;
         const index = Math.max(
           0,
-          Math.min(31, Math.floor(14 + 5 * z + 6 * nz + 15 * light)),
+          Math.min(BUCKETS - 1, Math.floor(14 + 5 * z + 6 * nz + 15 * light)),
         );
-        buckets[index].push(
-          w / 2 + (x * 0.96 - y * 0.28) * scale,
-          h / 2 + (x * 0.28 + y * 0.96 + 0.18) * scale,
-        );
+        projected[i * 3] = w / 2 + (x * 0.96 - y * 0.28) * scale;
+        projected[i * 3 + 1] = h / 2 + (x * 0.28 + y * 0.96 + 0.18) * scale;
+        projected[i * 3 + 2] = index;
+        offsets[index]++;
       }
-      buckets.forEach((coords, i) => {
-        const size = scale * (0.019 + 0.00069 * i);
-        ctx.fillStyle =
-          "hsla(228, 98%, " +
-          (dark ? 50 + i : 70 - i * 1.28) +
-          "%, " +
-          (0.27 + i * 0.023) +
-          ")";
-        ctx.beginPath();
-        for (let k = 0; k < coords.length; k += 2) {
-          ctx.moveTo(coords[k] + size / 2, coords[k + 1]);
-          ctx.arc(coords[k], coords[k + 1], size / 2, 0, tau);
-        }
-        ctx.fill();
-      });
+      // Counting sort by bucket.
+      for (let b = 0, start = 0; b < BUCKETS; b++) {
+        const n = offsets[b];
+        offsets[b] = start;
+        start += n;
+      }
+      for (let i = 0; i < count; i++) {
+        const o = offsets[projected[i * 3 + 2]]++ * 3;
+        sorted[o] = projected[i * 3];
+        sorted[o + 1] = projected[i * 3 + 1];
+        sorted[o + 2] = projected[i * 3 + 2];
+      }
+      draw(sorted, w, h, scale);
     }
 
+    // Spin continuously, pausing while dragged, off-screen, in a hidden tab,
+    // or when the visitor prefers reduced motion.
+    function tick(now: number) {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (!dragging) yaw = (yaw + SPIN_SPEED * dt) % tau;
+      render();
+      frame = requestAnimationFrame(tick);
+    }
     function schedule() {
+      if (spinning) return; // the running loop draws the next frame anyway
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(render);
+    }
+    function updateSpin() {
+      const shouldSpin = onScreen && !document.hidden && !reducedMotion.matches;
+      if (shouldSpin === spinning) return;
+      spinning = shouldSpin;
+      cancelAnimationFrame(frame);
+      if (spinning) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      } else {
+        schedule();
+      }
     }
     const resize = new ResizeObserver(() => {
       const density = Math.min(2, window.devicePixelRatio || 1);
@@ -102,14 +254,17 @@ export function Sculpture() {
       schedule();
     });
     resize.observe(canvas);
-    const theme = new MutationObserver(schedule);
-    theme.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      updateSpin();
     });
+    visibility.observe(canvas);
+    document.addEventListener("visibilitychange", updateSpin);
+    reducedMotion.addEventListener("change", updateSpin);
 
     function start(e: PointerEvent) {
       canvas.setPointerCapture(e.pointerId);
+      dragging = true;
       startX = e.clientX;
       startY = e.clientY;
     }
@@ -120,6 +275,9 @@ export function Sculpture() {
       startX = e.clientX;
       startY = e.clientY;
       schedule();
+    }
+    function stop() {
+      dragging = false;
     }
     function keys(e: KeyboardEvent) {
       if (e.key === "ArrowLeft") yaw -= 0.2;
@@ -132,13 +290,20 @@ export function Sculpture() {
     }
     canvas.addEventListener("pointerdown", start);
     canvas.addEventListener("pointermove", rotate);
+    canvas.addEventListener("pointerup", stop);
+    canvas.addEventListener("pointercancel", stop);
     canvas.addEventListener("keydown", keys);
+    updateSpin();
     return () => {
       resize.disconnect();
-      theme.disconnect();
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", updateSpin);
+      reducedMotion.removeEventListener("change", updateSpin);
       cancelAnimationFrame(frame);
       canvas.removeEventListener("pointerdown", start);
       canvas.removeEventListener("pointermove", rotate);
+      canvas.removeEventListener("pointerup", stop);
+      canvas.removeEventListener("pointercancel", stop);
       canvas.removeEventListener("keydown", keys);
     };
   }, []);
