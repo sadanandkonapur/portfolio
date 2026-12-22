@@ -1,6 +1,6 @@
 "use client";
 
-import { chat } from "@/data/content";
+import { chat, hero, projects, site, skills } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { Loader2, MessageCircle, Send, X } from "lucide-react";
@@ -10,14 +10,20 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const MAX_INPUT = 500;
 
-export function ChatWidget() {
+export function ChatWidget({ enabled }: { enabled: boolean }) {
+  const title = enabled ? "Ask Sadanand’s AI" : "Quick answers";
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: chat.welcome },
+    {
+      role: "assistant",
+      content: enabled
+        ? chat.welcome
+        : "Choose a question about Sadanand’s work, availability, or skills.",
+    },
   ]);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -44,13 +50,24 @@ export function ChatWidget() {
     const trimmed = text.trim().slice(0, MAX_INPUT);
     if (!trimmed || loading) return;
 
+    if (!enabled) {
+      const answers = [
+        projects.map((p) => p.title + " — " + p.summary).join("\n\n"),
+        hero.status,
+        skills.map((group) => group.group + " — " + group.items.join(", ")).join("\n\n"),
+      ];
+      const answer = answers[chat.suggested.findIndex((q) => q === trimmed)];
+      setMessages([
+        { role: "user", content: trimmed },
+        { role: "assistant", content: answer },
+      ]);
+      return;
+    }
+
     setError("");
     setLoading(true);
     setInput("");
-    const nextMessages: Message[] = [
-      ...messages,
-      { role: "user", content: trimmed },
-    ];
+    const nextMessages: Message[] = [...messages, { role: "user", content: trimmed }];
     setMessages(nextMessages);
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
@@ -87,7 +104,10 @@ export function ChatWidget() {
       setError(err instanceof Error ? err.message : "Chat failed.");
       setMessages((prev) => {
         const copy = [...prev];
-        if (copy[copy.length - 1]?.role === "assistant" && !copy[copy.length - 1]?.content) {
+        if (
+          copy[copy.length - 1]?.role === "assistant" &&
+          !copy[copy.length - 1]?.content
+        ) {
           copy.pop();
         }
         return copy;
@@ -103,21 +123,21 @@ export function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="chat-widget fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       <div
         id={panelId}
         role="dialog"
         aria-modal="false"
-        aria-label="Ask Sadanand's AI"
+        aria-label={title}
         hidden={!open}
         className={cn(
-          "w-[min(100vw-2rem,380px)] overflow-hidden rounded-2xl border border-border bg-card-solid shadow-[var(--shadow-soft)] backdrop-blur-xl",
+          "max-h-[calc(100dvh-10rem)] w-[min(calc(100vw-2rem),380px)] overflow-y-auto rounded-2xl border border-border bg-card-solid shadow-[var(--shadow-soft)]",
           open ? "block" : "hidden",
         )}
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div>
-            <p className="font-display text-sm font-bold">Ask Sadanand&apos;s AI</p>
+            <p className="font-display text-sm font-bold">{title}</p>
             <p className="text-xs text-muted">Answers from portfolio data only</p>
           </div>
           <Button
@@ -132,15 +152,15 @@ export function ChatWidget() {
 
         <div
           ref={listRef}
-          className="scrollbar-thin h-80 space-y-3 overflow-y-auto px-4 py-4"
+          className="scrollbar-thin h-[min(34dvh,20rem)] space-y-3 overflow-y-auto px-4 py-4"
         >
           {messages.map((m, i) => (
             <div
               key={`${m.role}-${i}-${m.content.slice(0, 12)}`}
               className={cn(
-                "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+                "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line break-words",
                 m.role === "user"
-                  ? "ml-auto bg-accent text-white"
+                  ? "ml-auto bg-[var(--ink-blue)] text-white"
                   : "bg-accent-soft text-foreground",
               )}
             >
@@ -172,37 +192,46 @@ export function ChatWidget() {
           ))}
         </div>
 
-        <form onSubmit={onSubmit} className="flex gap-2 border-t border-border p-3">
-          <input
-            ref={inputRef}
-            value={input}
-            onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT))}
-            maxLength={MAX_INPUT}
-            placeholder="Ask a question…"
-            aria-label="Chat message"
-            className="min-w-0 flex-1 rounded-xl border border-border bg-background/50 px-3 py-2.5 text-sm outline-none focus:border-accent"
-          />
-          <Button
-            type="submit"
-            aria-label="Send message"
-            disabled={loading || !input.trim()}
-            className="px-3"
+        {enabled ? (
+          <form onSubmit={onSubmit} className="flex gap-2 border-t border-border p-3">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT))}
+              maxLength={MAX_INPUT}
+              placeholder="Ask a question…"
+              aria-label="Chat message"
+              className="min-w-0 flex-1 rounded-xl border border-border bg-background/50 px-3 py-2.5 text-sm outline-none focus:border-accent"
+            />
+            <Button
+              type="submit"
+              aria-label="Send message"
+              disabled={loading || !input.trim()}
+              className="px-3"
+            >
+              <Send className="h-4 w-4" />
+            </Button>
+          </form>
+        ) : (
+          <a
+            className="block border-t border-border p-4 text-sm text-accent"
+            href={site.socials.email}
           >
-            <Send className="h-4 w-4" />
-          </Button>
-        </form>
+            Email Sadanand ↗
+          </a>
+        )}
       </div>
 
       <button
         type="button"
         aria-controls={panelId}
         aria-expanded={open}
-        aria-label={open ? "Close Ask Sadanand's AI" : "Open Ask Sadanand's AI"}
+        aria-label={(open ? "Close " : "Open ") + title}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-14 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white shadow-[0_10px_40px_var(--accent-glow)] transition hover:brightness-110"
+        className="inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-3.5 text-sm font-medium text-background shadow-lg transition hover:-translate-y-1 sm:px-5"
       >
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
-        <span className="hidden sm:inline">Ask AI</span>
+        <span className="hidden sm:inline">{enabled ? "Ask AI" : "Quick answers"}</span>
       </button>
     </div>
   );

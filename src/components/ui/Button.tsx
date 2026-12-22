@@ -10,12 +10,12 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-accent text-white hover:brightness-110 shadow-[0_8px_30px_var(--accent-glow)]",
+    "bg-[var(--ink-blue)] text-white hover:brightness-110",
   secondary:
     "bg-transparent border border-border-strong text-foreground hover:border-accent hover:text-accent",
   ghost: "bg-transparent text-muted hover:text-foreground",
   icon:
-    "h-10 w-10 rounded-full border border-border bg-card text-foreground hover:border-accent hover:text-accent",
+    "h-10 w-10 shrink-0 rounded-full border border-border bg-card p-0 text-foreground hover:border-accent hover:text-accent",
 };
 
 export const Button = forwardRef<HTMLButtonElement, Props>(

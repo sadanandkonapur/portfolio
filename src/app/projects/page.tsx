@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected projects — AI Voice Assistant, automation bots, and ads dashboards.",
+    "Projects by Sadanand Konapur: HireDesk, an AI-powered recruitment management platform; and AI Voice Assistant.",
   alternates: { canonical: "/projects" },
 };
 

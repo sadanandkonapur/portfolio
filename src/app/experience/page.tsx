@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Internship and campus experience — BBetter, AWS Cloud Club, and GeeksforGeeks Campus Chapter.",
+    "Sadanand Konapur’s experience as a Full Stack Developer Intern at BBetter, Core Member of AWS Cloud Club at MLRITM, and Logistics Team Member at the GeeksforGeeks Campus Chapter.",
   alternates: { canonical: "/experience" },
 };
 

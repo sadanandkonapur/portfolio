@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sadanand Konapur — Generative AI Engineer";
+export const alt = "Sadanand Konapur — Full Stack Developer in Hyderabad";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,18 +31,25 @@ export default function OpenGraphImage() {
             fontWeight: 700,
           }}
         >
-          sadanand.tech
+          Portfolio
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05 }}>
+          <div
+            style={{
+              fontSize: 72,
+              fontWeight: 800,
+              letterSpacing: -2,
+              lineHeight: 1.05,
+            }}
+          >
             Sadanand Konapur
           </div>
-          <div style={{ fontSize: 34, color: "#c7cce0", maxWidth: 900 }}>
-            Generative AI Engineer · LLM products, automation & data dashboards
+          <div style={{ fontSize: 34, color: "#c7cce0", maxWidth: 980 }}>
+            Full Stack Developer · Next.js, React, Python & AI-powered applications
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 22, color: "#a1a7bd" }}>
-          Open to internships & entry-level roles · India + US remote
+          Hyderabad, India · Open to internships & entry-level roles
         </div>
       </div>
     ),

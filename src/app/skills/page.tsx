@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "Tech stack — Python, Next.js, LangChain, Meta Ads API, n8n, and more.",
+    "Sadanand Konapur’s technical skills: Python, JavaScript, TypeScript, Next.js, React, REST APIs, LangChain, LLM integration, SQL, MongoDB, Supabase, Git, and AWS Fundamentals.",
   alternates: { canonical: "/skills" },
 };
 

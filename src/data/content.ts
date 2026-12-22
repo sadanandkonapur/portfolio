@@ -1,26 +1,22 @@
 /**
  * Single source of truth for the portfolio.
- * Edit this file to update copy, links, and structured data.
- *
- * TODO (supply when ready — do not invent on the page):
- * - Optionally replace public/resume.pdf with a designed CV export
- * - Add githubUrl / liveUrl for each project when available
- * - Add a personal photo path under site.avatar if desired
- * - Add any verified metrics/awards only when documented
+ * Content follows the uploaded résumé, SADANAND_DEV_RESUME (3).pdf.
  */
 
 export const site = {
   name: "Sadanand Konapur",
   shortName: "Sadanand",
   url: "https://sadanand.tech",
+  resumeWebsite: "https://sadanandk.in",
   email: "koonapursadanand@gmail.com",
   phone: "[removed]",
   phoneDisplay: "[removed]",
   location: "Hyderabad, India",
-  role: "Generative AI / AI-ML Engineer",
-  // TODO: add avatar image path when available, e.g. "/avatar.jpg"
+  role: "Full Stack Developer",
   avatar: "" as string,
   resumePath: "/resume.pdf",
+  resumeDownloadPath: "/resume-download",
+  resumePage: "/resume",
   socials: {
     github: "https://github.com/sadanandkonapur",
     linkedin: "https://linkedin.com/in/sadanandkonapur",
@@ -30,51 +26,61 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
   { label: "Skills", href: "/skills" },
+  { label: "About", href: "/about" },
+  { label: "Résumé", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+export const summary =
+  "Full Stack Developer with hands-on experience building web applications, REST API integrations, analytics dashboards, and AI-powered solutions. Skilled in Python, JavaScript, Next.js, React, and modern web technologies, with experience integrating third-party APIs, automating workflows, and developing LLM-based conversational applications.";
 
 export const hero = {
   name: site.name,
   roles: [
-    "Generative AI Engineer",
-    "AI & ML Developer",
-    "Python & Next.js Builder",
+    "Full Stack Developer",
+    "Next.js & React Developer",
+    "AI-Powered Applications",
   ] as const,
   pitch:
-    "I build LLM-powered products, automation and data dashboards that turn messy data into decisions.",
+    "I build web applications, REST API integrations, analytics dashboards, and AI-powered solutions with Python, JavaScript, Next.js, and React.",
   status: "Open to internships & entry-level roles | India + US remote",
   ctas: {
     primary: { label: "View Projects", href: "/projects" },
-    secondary: { label: "Open Resume", href: site.resumePath },
+    secondary: { label: "View Resume", href: site.resumePage },
   },
-  metaLeft: ["GENAI / LLM APPS / AUTOMATION", "OPEN TO INTERNSHIPS & ENTRY-LEVEL"],
+  metaLeft: ["FULL STACK / NEXT.JS / AI APPLICATIONS", "OPEN TO INTERNSHIPS & ENTRY-LEVEL"],
   metaRight: ["BASED IN HYDERABAD", "INDIA + US REMOTE"],
 } as const;
 
 export const about = {
   headline: "About",
   body: [
-    "I'm a final-year Computer Science student focused on Generative AI and practical LLM applications — the kind that ship, not just demo.",
-    "At BBetter I work on ads attribution, automation workflows and Next.js products that connect messy API data to clear decisions.",
-    "I care about clean interfaces, reliable data pipelines and AI tools that feel useful on day one.",
+    "I’m a Full Stack Developer and a B.Tech Computer Science Engineering (AI & ML) student at Marri Laxman Reddy Institute of Technology and Management in Hyderabad.",
+    summary,
+    "At BBetter, I work as a Full Stack Developer Intern on Next.js analytics dashboards, Meta Ads, Shopify, and Google Ads integrations, n8n workflows, and a headless CMS website.",
+    "I focus on building user-centric software and solving real-world business problems.",
   ],
   facts: [
     {
+      title: "Role",
+      detail: "Full Stack Developer",
+    },
+    {
       title: "Education",
       detail:
-        "Final-year B.Tech, Computer Science (AI & ML), MLRITM, Hyderabad — graduating Apr 2027",
+        "B.Tech, Computer Science Engineering (AI & ML), MLRITM, Hyderabad — 2023 to Apr 2027",
     },
     {
       title: "Currently",
-      detail: "Digital Operations & AI Intern at BBetter",
+      detail: "Full Stack Developer Intern at BBetter, Aug 2026 – Present",
     },
     {
       title: "Focus",
-      detail: "GenAI, LLM apps, LangChain, automation with n8n",
+      detail:
+        "Web applications, REST API integrations, analytics dashboards, and LLM-based conversational applications",
     },
   ],
 } as const;
@@ -90,109 +96,130 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     org: "BBetter",
-    role: "Digital Operations & AI Intern",
-    location: "Hyderabad (On-site)",
+    role: "Full Stack Developer Intern",
+    location: "Hyderabad, India",
     period: "Aug 2026 – Present",
     bullets: [
-      "Built a Next.js dashboard on the Meta Ads API (CPC, CPM, frequency, ROAS) with week-over-week aggregation to flag under- and over-performing campaigns.",
-      "Designed an attribution dashboard joining Meta Ads and Shopify Admin APIs via UTM matching to reconcile reported performance against confirmed revenue weekly; extended it to ingest Google Ads data.",
-      "Built n8n workflows that pull data from the Meta Ads API into Google Sheets, with the sheets connected to the dashboard as its live data source.",
-      "Built a headless Next.js site consuming the WordPress REST API with Custom Post Types, decoupling content management from the codebase.",
-      "Automated call-center analytics with Google Apps Script (clasp), computing agent-wise conversion rates and revenue in Google Sheets; resolved theme/integration issues across Shopify storefronts via Shopify CLI.",
+      "Developed a Next.js analytics dashboard integrated with Meta Ads API to monitor CPC, CPM, frequency, and ROAS with week-over-week campaign comparisons.",
+      "Integrated Meta Ads and Shopify Admin APIs using UTM attribution to compare advertising performance with actual store revenue; extended integration to Google Ads.",
+      "Built n8n workflows to retrieve Meta Ads campaign data and synchronize it with Google Sheets for dashboard reporting.",
+      "Developed a headless CMS website using Next.js and WordPress REST API with Custom Post Types for dynamic content management.",
+      "Automated agent-wise conversion and revenue analytics using Google Apps Script and Google Sheets; resolved Shopify storefront integration issues using Shopify CLI.",
     ],
   },
   {
     org: "AWS Cloud Club, MLRITM",
     role: "Core Member",
-    location: "Hyderabad",
+    location: "Hyderabad, India",
     period: "Nov 2025 – Present",
     bullets: [
-      "Help plan and run AWS fundamentals workshops and hands-on sessions.",
+      "Support AWS fundamentals workshops and hands-on technical sessions to promote cloud computing awareness.",
     ],
   },
   {
     org: "GeeksforGeeks Campus Chapter, MLRITM",
     role: "Logistics Team Member",
-    location: "Hyderabad",
+    location: "Hyderabad, India",
     period: "2024 – Present",
     bullets: [
-      "Coordinate technical events, coding contests and DSA practice sessions.",
+      "Coordinate technical events, coding contests, and DSA practice sessions with student teams.",
     ],
   },
 ];
 
 export type Project = {
+  id: string;
+  category: string;
+  summary: string;
   title: string;
   description: string;
+  bullets?: string[];
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  status?: string;
 };
 
 export const projects: Project[] = [
   {
+    id: "hiredesk",
+    category: "AI-powered recruitment",
+    summary:
+      "A recruitment platform with recruiter and hiring-team dashboards, in development.",
+    title: "HireDesk – AI-Powered Recruitment Management Platform",
+    description:
+      "HireDesk is a recruitment management platform in development. It has separate recruiter and hiring-team dashboards for job postings, candidate applications, and recruitment tracking.",
+    bullets: [
+      "Developing a recruitment platform with separate recruiter and hiring-team dashboards for job postings, candidate applications, and recruitment tracking.",
+      "Designing AI-assisted resume parsing and candidate-job matching for applicant evaluation, shortlisting, interview scheduling, and role-based recruitment workflows.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Supabase", "AI/LLMs"],
+    featured: true,
+    status: "In development",
+  },
+  {
+    id: "voice",
+    category: "Conversational AI",
+    summary:
+      "A Python voice assistant for spoken questions and AI-generated responses.",
     title: "AI Voice Assistant",
     description:
-      "Conversational agent combining LLMs with speech-to-text and text-to-speech for real-time voice interaction; LangChain for reasoning, context management and multi-turn dialogue.",
+      "A Python-based voice assistant that lets users communicate naturally with AI through voice and receive AI-generated responses, simulating basic customer-care conversations.",
+    bullets: [
+      "Built a Python-based voice assistant enabling users to communicate naturally with AI through voice and receive AI-generated responses, simulating basic customer-care conversations.",
+      "Integrated speech input and LLM-powered response generation using LangChain for interactive question-and-answer conversations and basic customer queries.",
+      "Developed the core conversational prototype; cloud deployment is currently pending.",
+    ],
     tags: ["Python", "LangChain", "LLMs", "Speech Recognition"],
     featured: true,
-    // TODO: githubUrl / liveUrl
-  },
-  {
-    title: "Auto-Apply Job Bot",
-    description:
-      "n8n workflow that pulls listings from the JSearch API, filters by role and location, sends personalized HR outreach via Gmail and logs every application in Google Sheets.",
-    tags: ["n8n", "JSearch API", "Gmail", "Google Sheets"],
-    // TODO: githubUrl / liveUrl
-  },
-  {
-    title: "Attribution & Ads Dashboards",
-    description:
-      "Meta Ads + Shopify + Google Ads reporting built for BBetter on Next.js — weekly attribution, ROAS and campaign health in one place.",
-    tags: ["Next.js", "Meta Ads API", "Shopify Admin API"],
-    // TODO: githubUrl / liveUrl
+    status: "Prototype · cloud deployment pending",
   },
 ];
 
 export const skills = [
   {
-    group: "Languages",
-    items: ["Python", "JavaScript", "SQL", "HTML", "CSS"],
+    group: "Programming Languages",
+    items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
-    group: "Web",
+    group: "Web Technologies",
     items: ["Next.js", "React", "WordPress REST API", "Headless CMS"],
   },
   {
-    group: "APIs & Integrations",
+    group: "APIs and Integration",
     items: [
+      "REST APIs",
       "Meta Ads API",
       "Shopify Admin API",
       "Google Ads",
-      "REST",
       "UTM Attribution",
     ],
   },
   {
-    group: "AI/ML",
-    items: ["LangChain", "LLMs", "Prompt Engineering", "AI Agents", "Claude API"],
-  },
-  {
-    group: "Tools & Cloud",
+    group: "AI and Machine Learning",
     items: [
-      "Git",
-      "GitHub",
-      "Google Apps Script",
-      "Shopify CLI",
-      "n8n",
-      "VS Code",
-      "AWS (Cloud Fundamentals)",
+      "LangChain",
+      "LLM Integration",
+      "AI Agents",
+      "Speech Recognition",
     ],
   },
   {
     group: "Databases",
-    items: ["SQL", "MongoDB"],
+    items: ["SQL", "MongoDB", "Supabase"],
+  },
+  {
+    group: "Tools and Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "AWS Fundamentals",
+      "n8n",
+      "Google Apps Script",
+      "Google Sheets",
+      "Shopify CLI",
+    ],
   },
 ] as const;
 
@@ -200,26 +227,86 @@ export const education = [
   {
     degree: "B.Tech, Computer Science Engineering (AI & ML)",
     school:
-      "Marri Laxman Reddy Institute of Technology and Management, Hyderabad",
+      "Marri Laxman Reddy Institute of Technology and Management, Hyderabad, India",
     period: "2023 – Apr 2027",
   },
   {
     degree: "Diploma in Engineering",
-    school: "Sri Sangameshwara Government Polytechnic, Hyderabad",
+    school: "Sri Sangameshwara Government Polytechnic, Hyderabad, India",
     period: "2021 – 2024",
   },
 ] as const;
 
 export const contact = {
-  headline: "Let's build something.",
+  headline: "Let’s work together",
   subcopy:
-    "Open to internships, entry-level roles and interesting GenAI collaborations.",
+    "Open to internships, entry-level roles, and full stack or AI application opportunities.",
   email: site.email,
   phone: site.phone,
   phoneDisplay: site.phoneDisplay,
   linkedin: site.socials.linkedin,
   github: site.socials.github,
 } as const;
+
+export const recruiterFacts = [
+  { label: "Role", value: "Full Stack Developer" },
+  { label: "Current position", value: "Full Stack Developer Intern at BBetter" },
+  { label: "Location", value: "Hyderabad, India" },
+  { label: "Education", value: "B.Tech CSE (AI & ML), graduating Apr 2027" },
+  { label: "Availability", value: "Open to internships and entry-level roles" },
+] as const;
+
+export const faqs = [
+  {
+    question: "Who is Sadanand Konapur?",
+    answer:
+      "Sadanand Konapur is a Full Stack Developer based in Hyderabad, India. He builds web applications, REST API integrations, analytics dashboards, and AI-powered solutions with Python, JavaScript, Next.js, and React.",
+  },
+  {
+    question: "What is Sadanand Konapur’s current role?",
+    answer:
+      "He is a Full Stack Developer Intern at BBetter in Hyderabad, India, from August 2026 to the present. He develops Next.js analytics dashboards, integrates advertising and Shopify APIs, builds n8n workflows, and develops a headless CMS website.",
+  },
+  {
+    question: "What projects has Sadanand Konapur built?",
+    answer:
+      "His résumé lists HireDesk, an AI-powered recruitment management platform in development using Next.js, React, TypeScript, Supabase, and AI/LLMs, and an AI Voice Assistant built with Python, LangChain, LLMs, and speech recognition. At BBetter he built attribution and ads dashboards.",
+  },
+  {
+    question: "What technologies does Sadanand Konapur use?",
+    answer:
+      "His skills include Python, JavaScript, TypeScript, HTML, CSS, Next.js, React, REST APIs, LangChain, LLM integration, AI agents, SQL, MongoDB, Supabase, Git, GitHub, and AWS Fundamentals.",
+  },
+  {
+    question: "What is Sadanand Konapur studying?",
+    answer:
+      "He is studying for a B.Tech in Computer Science Engineering (AI & ML) at Marri Laxman Reddy Institute of Technology and Management in Hyderabad, from 2023 to April 2027. He also completed a Diploma in Engineering at Sri Sangameshwara Government Polytechnic from 2021 to 2024.",
+  },
+  {
+    question: "Is Sadanand Konapur open to new roles?",
+    answer:
+      "Yes. He is open to internships and entry-level roles in India and for US remote work. Recruiters can email koonapursadanand@gmail.com or call [removed].",
+  },
+  {
+    question: "How can a recruiter contact Sadanand Konapur or download his résumé?",
+    answer:
+      "Email koonapursadanand@gmail.com, call [removed], or connect on LinkedIn at linkedin.com/in/sadanandkonapur. The résumé is available as a PDF at /resume.pdf, and a readable version is at /resume.",
+  },
+] as const;
+
+const experienceContext = experience
+  .map(
+    (item) =>
+      `- ${item.org} — ${item.role}, ${item.location}, ${item.period}\n${(item.bullets ?? []).map((b) => `  • ${b}`).join("\n")}`,
+  )
+  .join("\n");
+
+const projectContext = projects
+  .map(
+    (project, index) =>
+      `${index + 1}. ${project.title} (${project.tags.join(", ")})${project.status ? ` — ${project.status}` : ""}\n   ${project.description}`,
+  )
+  .join("\n");
 
 export const chat = {
   suggested: [
@@ -229,41 +316,32 @@ export const chat = {
   ] as const,
   welcome:
     "Ask me anything about Sadanand's experience, projects or stack. I only answer from his portfolio data.",
-  systemContext: `You are a helpful assistant for Sadanand Konapur's portfolio (sadanand.tech).
+  systemContext: `You are a helpful assistant for Sadanand Konapur's portfolio.
 Answer briefly, warmly and professionally using ONLY the facts below. If asked something not covered, say you don't have that info and suggest emailing koonapursadanand@gmail.com. Never invent employers, metrics, awards or links.
 
 Name: Sadanand Konapur
-Role: Generative AI / AI-ML Engineer
-Pitch: Builds LLM-powered products, automation and data dashboards that turn messy data into decisions.
+Role: Full Stack Developer
+Summary: ${summary}
 Status: Open to internships & entry-level roles | India + US remote
 Location: Hyderabad, India
 Email: koonapursadanand@gmail.com
 Phone: [removed]
 GitHub: github.com/sadanandkonapur
 LinkedIn: linkedin.com/in/sadanandkonapur
+Website listed on résumé: sadanandk.in
+Résumé: /resume and /resume.pdf
 
 Education:
-- Final-year B.Tech CSE (AI & ML), MLRITM, Hyderabad, graduating Apr 2027 (2023–Apr 2027)
-- Diploma in Engineering, Sri Sangameshwara Government Polytechnic, Hyderabad, 2021–2024
+${education.map((item) => `- ${item.degree}, ${item.school}, ${item.period}`).join("\n")}
 
 Experience:
-- BBetter — Digital Operations & AI Intern, Hyderabad (On-site), Aug 2026–Present
-  • Next.js Meta Ads dashboard (CPC, CPM, frequency, ROAS) with WoW aggregation
-  • Attribution dashboard joining Meta Ads + Shopify Admin APIs via UTM matching; also Google Ads
-  • n8n workflows: Meta Ads API → Google Sheets → live dashboard source
-  • Headless Next.js + WordPress REST API / Custom Post Types
-  • Call-center analytics via Google Apps Script; Shopify CLI theme/integration work
-- AWS Cloud Club, MLRITM — Core Member, Nov 2025–Present (workshops & hands-on sessions)
-- GeeksforGeeks Campus Chapter, MLRITM — Logistics Team Member, 2024–Present
+${experienceContext}
 
 Projects:
-1. AI Voice Assistant — LLMs + STT/TTS, LangChain (Python, LangChain, LLMs, Speech Recognition)
-2. Auto-Apply Job Bot — n8n + JSearch API + Gmail + Google Sheets
-3. Attribution & Ads Dashboards (BBetter) — Next.js, Meta/Shopify/Google Ads
+${projectContext}
 
-Skills: Python, JavaScript, SQL, HTML, CSS, Next.js, React, WordPress REST API, Headless CMS, Meta Ads API, Shopify Admin API, Google Ads, REST, UTM Attribution, LangChain, LLMs, Prompt Engineering, AI Agents, Claude API, Git, GitHub, Google Apps Script, Shopify CLI, n8n, VS Code, AWS Cloud Fundamentals, MongoDB
-
-Focus: GenAI, LLM apps, LangChain, automation with n8n.`,
+Skills:
+${skills.map((group) => `${group.group}: ${group.items.join(", ")}`).join("\n")}`,
 } as const;
 
 export const footer = {

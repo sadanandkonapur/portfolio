@@ -2,10 +2,21 @@ import { nav, site } from "@/data/content";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return nav.map((item) => ({
+  const lastModified = new Date("2026-12-22");
+  const pages: MetadataRoute.Sitemap = nav.map((item) => ({
     url: `${site.url}${item.href === "/" ? "" : item.href}`,
-    lastModified: new Date(),
+    lastModified,
     changeFrequency: "monthly" as const,
-    priority: item.href === "/" ? 1 : 0.8,
+    priority: item.href === "/" ? 1 : item.href === "/resume" ? 0.9 : 0.8,
   }));
+
+  return [
+    ...pages,
+    {
+      url: `${site.url}${site.resumePath}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
 }

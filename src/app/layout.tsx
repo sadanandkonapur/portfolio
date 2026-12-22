@@ -1,17 +1,19 @@
 import { ChatLazy } from "@/components/chat/ChatLazy";
-import { DogCursor } from "@/components/DogCursor";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { site } from "@/data/content";
+import {
+  education,
+  experience,
+  faqs,
+  projects,
+  site,
+  skills,
+  summary,
+} from "@/data/content";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
-import {
-  Instrument_Serif,
-  Inter,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,45 +22,32 @@ const inter = Inter({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["italic", "normal"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Generative AI Engineer`,
+    default: `${site.name} — Full Stack Developer in Hyderabad`,
     template: `%s · ${site.name}`,
   },
   description:
-    "Sadanand Konapur builds LLM-powered products, automation and data dashboards. Open to internships and entry-level GenAI / AI-ML roles.",
+    "Sadanand Konapur is a Full Stack Developer in Hyderabad building web applications, REST API integrations, analytics dashboards, and AI-powered solutions with Python, JavaScript, Next.js, and React. Open to internships and entry-level roles.",
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  category: "portfolio",
   keywords: [
     "Sadanand Konapur",
-    "Generative AI Engineer",
-    "AI ML Developer",
+    "Full Stack Developer",
+    "Full Stack Developer Hyderabad",
+    "Next.js Developer",
+    "React Developer",
+    "Python Developer",
+    "TypeScript",
+    "Supabase",
     "LangChain",
-    "Next.js",
+    "AI Voice Assistant",
+    "HireDesk",
+    "REST API",
+    "BBetter",
     "Hyderabad",
     "portfolio",
   ],
@@ -68,21 +57,28 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: site.url,
-    title: `${site.name} — Generative AI Engineer`,
+    title: `${site.name} — Full Stack Developer in Hyderabad`,
     description:
-      "LLM products, automation and data dashboards. Open to internships & entry-level roles.",
+      "Web applications, REST API integrations, analytics dashboards, and AI-powered solutions. Open to internships and entry-level roles.",
     siteName: site.name,
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Generative AI Engineer`,
+    title: `${site.name} — Full Stack Developer in Hyderabad`,
     description:
-      "LLM products, automation and data dashboards. Open to internships & entry-level roles.",
+      "Web applications, REST API integrations, analytics dashboards, and AI-powered solutions. Open to internships and entry-level roles.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
@@ -92,35 +88,106 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f5fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#07090f" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#101114" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
+const personId = `${site.url}/#person`;
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  email: site.email,
-  telephone: site.phone,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Hyderabad",
-    addressCountry: "IN",
-  },
-  sameAs: [site.socials.github, site.socials.linkedin],
-  alumniOf: [
+  "@graph": [
     {
-      "@type": "CollegeOrUniversity",
-      name: "Marri Laxman Reddy Institute of Technology and Management",
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      jobTitle: site.role,
+      description: summary,
+      url: site.url,
+      email: site.email,
+      telephone: site.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Hyderabad",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        site.socials.github,
+        site.socials.linkedin,
+        site.resumeWebsite,
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: experience[0].org,
+      },
+      hasOccupation: {
+        "@type": "Occupation",
+        name: site.role,
+        occupationLocation: {
+          "@type": "City",
+          name: "Hyderabad",
+        },
+        skills: skills.flatMap((group) => [...group.items]).join(", "),
+      },
+      knowsAbout: skills.flatMap((group) => [...group.items]),
+      alumniOf: education.map((item) => ({
+        "@type": "CollegeOrUniversity",
+        name: item.school.replace(", Hyderabad, India", ""),
+      })),
+      subjectOf: {
+        "@type": "DigitalDocument",
+        name: `${site.name} résumé`,
+        url: `${site.url}${site.resumePath}`,
+        encodingFormat: "application/pdf",
+      },
     },
     {
-      "@type": "CollegeOrUniversity",
-      name: "Sri Sangameshwara Government Polytechnic",
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: `${site.name} Portfolio`,
+      description: summary,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: site.url,
+      name: `${site.name} — Full Stack Developer`,
+      mainEntity: { "@id": personId },
+      isPartOf: { "@id": `${site.url}/#website` },
+    },
+    {
+      "@type": "ItemList",
+      name: `Projects by ${site.name}`,
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.description,
+          url: `${site.url}/projects#${project.id}`,
+          keywords: project.tags.join(", "),
+          creator: { "@id": personId },
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${site.url}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };
@@ -130,29 +197,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${instrument.variable} ${mono.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <ThemeProvider>
-          <div className="bg-atmosphere" aria-hidden />
-          <div className="bg-grid" aria-hidden />
-          <div className="bg-noise" aria-hidden />
           <Navbar />
           <main id="main" className="flex-1">
             {children}
           </main>
           <Footer />
-          <ChatLazy />
-          <DogCursor />
+          <ChatLazy enabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

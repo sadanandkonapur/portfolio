@@ -2,16 +2,13 @@
 
 import { contact } from "@/data/content";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { Check, Copy, Mail, Phone } from "lucide-react";
 import { FormEvent, useState } from "react";
 
-export function Contact() {
-  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">(
-    "idle",
-  );
+export function Contact({ deliveryEnabled }: { deliveryEnabled: boolean }) {
+  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -44,6 +41,16 @@ export function Contact() {
       return;
     }
 
+    if (!deliveryEnabled) {
+      const subject = encodeURIComponent("Portfolio inquiry from " + payload.name);
+      const body = encodeURIComponent(
+        payload.message + "\n\n" + payload.name + "\n" + payload.email,
+      );
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+      setStatus("idle");
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -63,7 +70,7 @@ export function Contact() {
   return (
     <Section id="contact" eyebrow="Contact" title={contact.headline}>
       <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <Reveal>
+        <div>
           <div className="glass-card space-y-5 p-6 md:p-8">
             <p className="prose-narrow text-muted">{contact.subcopy}</p>
             <ul className="space-y-3 text-[15px]">
@@ -125,14 +132,10 @@ export function Contact() {
               )}
             </Button>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
-          <form
-            onSubmit={onSubmit}
-            className="glass-card space-y-4 p-6 md:p-8"
-            noValidate
-          >
+        <div>
+          <form onSubmit={onSubmit} className="glass-card space-y-4 p-6 md:p-8">
             <div>
               <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
                 Name
@@ -140,6 +143,7 @@ export function Contact() {
               <input
                 id="name"
                 name="name"
+                maxLength={100}
                 required
                 autoComplete="name"
                 className="w-full rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-[15px] outline-none transition focus:border-accent"
@@ -152,6 +156,7 @@ export function Contact() {
               <input
                 id="email"
                 name="email"
+                maxLength={200}
                 type="email"
                 required
                 autoComplete="email"
@@ -159,22 +164,28 @@ export function Contact() {
               />
             </div>
             <div>
-              <label
-                htmlFor="message"
-                className="mb-1.5 block text-sm font-medium"
-              >
+              <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
                 Message
               </label>
               <textarea
                 id="message"
                 name="message"
+                maxLength={5000}
                 required
                 rows={5}
                 className="w-full resize-y rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-[15px] outline-none transition focus:border-accent"
               />
             </div>
-            <Button type="submit" disabled={status === "loading"} className="w-full sm:w-auto">
-              {status === "loading" ? "Sending…" : "Send message"}
+            <Button
+              type="submit"
+              disabled={status === "loading"}
+              className="w-full sm:w-auto"
+            >
+              {status === "loading"
+                ? "Sending…"
+                : deliveryEnabled
+                  ? "Send message"
+                  : "Open email app"}
             </Button>
             {status === "ok" && (
               <p className="text-sm text-[var(--success)]" role="status">
@@ -187,7 +198,7 @@ export function Contact() {
               </p>
             )}
           </form>
-        </Reveal>
+        </div>
       </div>
     </Section>
   );
