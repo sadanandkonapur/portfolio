@@ -15,7 +15,21 @@ export function Projects() {
               <p className="caption">{p.category}</p>
             </div>
             <div>
-              <h2>{p.title}</h2>
+              <h2>
+                {p.liveUrl ? (
+                  <a
+                    className="project-title-link"
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${p.title} — open the HireDesk website`}
+                  >
+                    {p.title} <ArrowUpRight size={22} />
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </h2>
               {p.status && <p className="caption project-status">{p.status}</p>}
               {!p.bullets && <p className="summary">{p.description}</p>}
               {p.bullets && (
@@ -47,7 +61,7 @@ export function Projects() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Live demo <ArrowUpRight size={16} />
+                  Visit website <ArrowUpRight size={16} />
                 </a>
               )}
             </div>

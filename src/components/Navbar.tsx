@@ -2,6 +2,7 @@
 
 import { nav, site } from "@/data/content";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -31,7 +32,14 @@ export function Navbar() {
           className="brand"
           onClick={() => setOpen(false)}
         >
-          SK<span>.</span>
+          <Image
+            src="/sk-logo.png"
+            alt=""
+            width={48}
+            height={48}
+            className="brand-logo"
+            priority
+          />
         </Link>
         <button
           ref={trigger}
@@ -51,7 +59,12 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={
+                    pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href + "/"))
+                      ? "page"
+                      : undefined
+                  }
                   onClick={() => setOpen(false)}
                 >
                   {item.label}

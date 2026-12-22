@@ -13,12 +13,18 @@ import {
 } from "@/data/content";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -81,8 +87,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-touch-icon.png" }],
+    icon: [
+      { url: "/favicon.svg?v=sk2", type: "image/svg+xml" },
+      { url: "/icon.png?v=sk2", type: "image/png", sizes: "192x192" },
+      { url: "/sk-logo.png?v=sk2", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=sk2", sizes: "any" },
+    ],
+    shortcut: [{ url: "/icon.png?v=sk2", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png?v=sk2", type: "image/png", sizes: "180x180" }],
   },
 };
 
@@ -197,7 +209,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script

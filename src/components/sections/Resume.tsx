@@ -110,7 +110,20 @@ export function Resume() {
           {resumeProjects.map((project) => (
             <div className="resume-entry" key={project.id}>
               <div className="resume-entry-head">
-                <h4>{project.title}</h4>
+                <h4>
+                  {project.liveUrl ? (
+                    <a
+                      className="project-title-link"
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </h4>
                 <p className="resume-tech">{project.tags.join(", ")}</p>
               </div>
               {project.bullets ? (

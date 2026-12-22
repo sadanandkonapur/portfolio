@@ -23,6 +23,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `/experience` | Timeline |
 | `/projects` | Project grid |
 | `/skills` | Skill groups |
+| `/blog` | Blog posts (`/blog/<slug>` for each post) |
 | `/contact` | Contact + form |
 
 Nav links and sitemap are driven from `nav` in `content.ts`.
@@ -35,7 +36,7 @@ All copy, experience, projects, skills and chat context live in one file:
 src/data/content.ts
 ```
 
-Update that file — layout components read from it. Leave `githubUrl` / `liveUrl` empty to hide project link buttons. TODOs in comments mark items you still need to supply (resume, project links, photo).
+Update that file — layout components read from it. Blog posts live in `src/data/blog.ts` (set `draft: true` to hide one). Leave `githubUrl` / `liveUrl` empty to hide project link buttons. TODOs in comments mark items you still need to supply (resume, project links, photo).
 
 ## Environment variables
 

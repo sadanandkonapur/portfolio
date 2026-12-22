@@ -1,3 +1,4 @@
+import { formatPostDate, getPosts } from "@/data/blog";
 import {
   education,
   experience,
@@ -31,6 +32,7 @@ export function GET() {
     `- [Projects](${site.url}/projects)`,
     `- [Experience](${site.url}/experience)`,
     `- [Skills](${site.url}/skills)`,
+    `- [Blog](${site.url}/blog)`,
     `- [About](${site.url}/about)`,
     `- [Résumé](${site.url}/resume)`,
     `- [Résumé PDF](${site.url}/resume.pdf)`,
@@ -57,6 +59,13 @@ export function GET() {
       ...(project.status ? [`Status: ${project.status}`] : []),
       "",
     ]),
+    "## Blog posts",
+    "",
+    ...getPosts().map(
+      (post) =>
+        `- [${post.title}](${site.url}/blog/${post.slug}) (${formatPostDate(post.date)}): ${post.excerpt}`,
+    ),
+    "",
     "## Skills",
     "",
     ...skills.map((group) => `- ${group.group}: ${group.items.join(", ")}`),
