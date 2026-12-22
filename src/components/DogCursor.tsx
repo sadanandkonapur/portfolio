@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
@@ -19,6 +18,21 @@ const CHASE = 0.18;
 const CATCH_UP = 12;
 
 const emptySubscribe = () => () => {};
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** Tiny replacement for framer-motion's hook, so that library isn't bundled. */
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(REDUCED_MOTION);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+}
 
 function useDogEnabled(reduce: boolean | null) {
   return useSyncExternalStore(

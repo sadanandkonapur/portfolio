@@ -8,30 +8,61 @@ const { sin, cos, hypot } = Math;
 /** Auto-rotation speed in radians per second (0.6 ≈ one full turn every 10s). */
 const SPIN_SPEED = 0.6;
 
+const RINGS = 540;
+const SIDES = 100;
+/** Floats stored per point: x, y, z, nx, ny, nz. */
+const STRIDE = 6;
+
 // Build a tube along a trefoil. Each ring lies in the plane normal to the curve.
+// Stored in one flat typed array (no per-point objects) and the ring's sin/cos
+// come from a lookup table, so this takes a few ms instead of ~40 ms.
 function createKnot() {
-  const points = [];
-  for (let i = 0; i < 540; i++) {
-    const t = (i * tau) / 540;
-    const x = sin(t) + 2 * sin(2 * t);
-    const y = cos(t) - 2 * cos(2 * t);
+  const data = new Float32Array(RINGS * SIDES * STRIDE);
+  const ringCos = new Float64Array(SIDES);
+  const ringSin = new Float64Array(SIDES);
+  for (let j = 0; j < SIDES; j++) {
+    ringCos[j] = cos((j * tau) / SIDES);
+    ringSin[j] = sin((j * tau) / SIDES);
+  }
+  let k = 0;
+  for (let i = 0; i < RINGS; i++) {
+    const t = (i * tau) / RINGS;
+    const ct = cos(t),
+      st = sin(t);
+    const x = st + 2 * sin(2 * t);
+    const y = ct - 2 * cos(2 * t);
     const z = -1.15 * sin(3 * t);
-    const dx = cos(t) + 4 * cos(2 * t);
-    const dy = -sin(t) + 4 * sin(2 * t);
+    const dx = ct + 4 * cos(2 * t);
+    const dy = -st + 4 * sin(2 * t);
     const dz = -3.45 * cos(3 * t);
     const d = hypot(dx, dy);
     const length = hypot(d, dz);
-    for (let j = 0; j < 100; j++) {
-      const u = (j * tau) / 100 + t;
-      const a = cos(u) / d;
-      const b = sin(u) / length;
+    for (let j = 0; j < SIDES; j++) {
+      // u = j * tau / SIDES + t, via the angle-addition formulas.
+      const a = (ringCos[j] * ct - ringSin[j] * st) / d;
+      const b = (ringSin[j] * ct + ringCos[j] * st) / length;
       const nx = -dy * a - (dx * dz * b) / d;
       const ny = dx * a - (dy * dz * b) / d;
       const nz = d * b;
-      points.push({ x: x + nx * 0.82, y: y + ny * 0.82, z: z + nz * 0.82, nx, ny, nz });
+      data[k++] = x + nx * 0.82;
+      data[k++] = y + ny * 0.82;
+      data[k++] = z + nz * 0.82;
+      data[k++] = nx;
+      data[k++] = ny;
+      data[k++] = nz;
     }
   }
-  return points;
+  return data;
+}
+
+/** Run `fn` when the browser is idle, so heavy setup doesn't block page load. */
+function whenIdle(fn: () => void): () => void {
+  if ("requestIdleCallback" in window) {
+    const id = requestIdleCallback(fn, { timeout: 1500 });
+    return () => cancelIdleCallback(id);
+  }
+  const id = setTimeout(fn, 100);
+  return () => clearTimeout(id);
 }
 
 const BUCKETS = 32;
@@ -158,11 +189,11 @@ export function Sculpture() {
 
   useEffect(() => {
     const canvas = ref.current!;
-    const maybeDraw = createWebGLDraw(canvas) ?? create2DDraw(canvas);
-    if (!maybeDraw) return;
-    const draw: Draw = maybeDraw;
-    const points = createKnot();
-    const count = points.length;
+    // Set up lazily, in small idle-time steps, after the page has loaded:
+    // 1) WebGL context + shaders, 2) knot geometry, 3) first frame + spin.
+    let draw: Draw | null = null;
+    let points: Float32Array | null = null;
+    const count = RINGS * SIDES;
     // Reused every frame: projected x, y, bucket per point, then sorted by bucket
     // so darker/nearer dots are drawn over lighter/farther ones.
     const projected = new Float32Array(count * 3);
@@ -176,13 +207,14 @@ export function Sculpture() {
     let spinning = false;
     let dragging = false;
     let onScreen = true;
+    let ready = false;
     let last = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function render() {
       const w = canvas.width,
         h = canvas.height;
-      if (!w || !h) return;
+      if (!w || !h || !draw || !points) return;
       const scale = Math.min(w / 8.2, h / 7.9);
       const cy = cos(yaw),
         sy = sin(yaw),
@@ -190,13 +222,20 @@ export function Sculpture() {
         sp = sin(pitch);
       offsets.fill(0);
       for (let i = 0; i < count; i++) {
-        const p = points[i];
-        const x = p.x * cy + p.z * sy;
-        const depth = p.z * cy - p.x * sy;
-        const y = p.y * cp - depth * sp;
-        const z = p.y * sp + depth * cp;
-        const nz = (p.nz * cy - p.nx * sy) * cp + p.ny * sp;
-        const light = (p.ny * cp - (p.nz * cy - p.nx * sy) * sp) * 0.18;
+        const k = i * STRIDE;
+        const px = points[k],
+          py = points[k + 1],
+          pz = points[k + 2],
+          pnx = points[k + 3],
+          pny = points[k + 4],
+          pnz = points[k + 5];
+        const x = px * cy + pz * sy;
+        const depth = pz * cy - px * sy;
+        const y = py * cp - depth * sp;
+        const z = py * sp + depth * cp;
+        const nDepth = pnz * cy - pnx * sy;
+        const nz = nDepth * cp + pny * sp;
+        const light = (pny * cp - nDepth * sp) * 0.18;
         const index = Math.max(
           0,
           Math.min(BUCKETS - 1, Math.floor(14 + 5 * z + 6 * nz + 15 * light)),
@@ -236,7 +275,8 @@ export function Sculpture() {
       frame = requestAnimationFrame(render);
     }
     function updateSpin() {
-      const shouldSpin = onScreen && !document.hidden && !reducedMotion.matches;
+      const shouldSpin =
+        ready && onScreen && !document.hidden && !reducedMotion.matches;
       if (shouldSpin === spinning) return;
       spinning = shouldSpin;
       cancelAnimationFrame(frame);
@@ -293,8 +333,22 @@ export function Sculpture() {
     canvas.addEventListener("pointerup", stop);
     canvas.addEventListener("pointercancel", stop);
     canvas.addEventListener("keydown", keys);
-    updateSpin();
+
+    let cancelIdle = whenIdle(() => {
+      draw = createWebGLDraw(canvas) ?? create2DDraw(canvas);
+      if (!draw) return;
+      cancelIdle = whenIdle(() => {
+        points = createKnot();
+        cancelIdle = whenIdle(() => {
+          ready = true;
+          render();
+          canvas.classList.add("is-ready");
+          updateSpin();
+        });
+      });
+    });
     return () => {
+      cancelIdle();
       resize.disconnect();
       visibility.disconnect();
       document.removeEventListener("visibilitychange", updateSpin);

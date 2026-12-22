@@ -321,6 +321,17 @@ h4 {
   height: 111%;
   touch-action: pan-y;
   cursor: grab;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+/* The knot is drawn after the page loads; fade it in instead of popping in. */
+.sculpture canvas.is-ready {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture canvas {
+    transition: none;
+  }
 }
 .sculpture canvas:active {
   cursor: grabbing;

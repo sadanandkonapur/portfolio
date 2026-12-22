@@ -2,9 +2,14 @@
 
 import { footer, site } from "@/data/content";
 import { ArrowUpRight, PawPrint } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { DogCursor } from "./DogCursor";
+
+// Only downloaded when someone turns the dog cursor on.
+const DogCursor = dynamic(() => import("./DogCursor").then((m) => m.DogCursor), {
+  ssr: false,
+});
 
 export function Footer() {
   const [dog, setDog] = useState(false);

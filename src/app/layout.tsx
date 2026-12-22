@@ -225,13 +225,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ChatLazy enabled />
         {process.env.VERCEL === "1" && <Analytics />}
         {process.env.VERCEL === "1" && (
-          // Microsoft Clarity (heatmaps & session recordings). Next injects it into <head>.
+          // Microsoft Clarity (heatmaps & session recordings). It loads on the
+          // visitor's first scroll, tap, key press or mouse move, not during page
+          // load, so it doesn't slow the first paint or set cookies before anyone
+          // interacts.
           <Script id="microsoft-clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "zwzez4toza");`}
+            {`(function(){
+  var events=["pointerdown","pointermove","keydown","scroll","touchstart","wheel"],loaded=false;
+  function load(){
+    if(loaded)return;loaded=true;
+    events.forEach(function(e){removeEventListener(e,load,{passive:true})});
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zwzez4toza");
+  }
+  events.forEach(function(e){addEventListener(e,load,{passive:true})});
+})();`}
           </Script>
         )}
       </body>
