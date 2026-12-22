@@ -1,20 +1,13 @@
 import { faqs, recruiterFacts, site } from "@/data/content";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
-import Link from "next/link";
 
 export function RecruiterOverview() {
   return (
     <section
       id="recruiters"
       className="home-section recruiter"
-      aria-labelledby="recruiters-title"
+      aria-label="Quick facts"
     >
-      <div className="section-heading">
-        <h2 id="recruiters-title">For recruiters</h2>
-        <Link href="/resume" className="text-link">
-          Read résumé <ArrowUpRight size={17} />
-        </Link>
-      </div>
       <dl className="recruiter-facts">
         {recruiterFacts.map((fact) => (
           <div key={fact.label}>

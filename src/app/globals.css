@@ -1590,3 +1590,8 @@ object {
     font-size: 13px;
   }
 }
+
+/* Recruiter facts sit directly under the section border (no heading). */
+.recruiter .recruiter-facts {
+  margin-top: 0;
+}
