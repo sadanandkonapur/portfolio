@@ -22,7 +22,7 @@ export function Projects() {
                     href={p.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`${p.title} — open the HireDesk website`}
+                    aria-label={`${p.title} — open the live site`}
                   >
                     {p.title} <ArrowUpRight size={22} />
                   </a>

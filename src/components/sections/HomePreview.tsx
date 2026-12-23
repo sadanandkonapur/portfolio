@@ -24,7 +24,7 @@ export function HomePreview() {
                 ? {
                     target: "_blank",
                     rel: "noreferrer",
-                    "aria-label": `${p.title} — open the HireDesk website`,
+                    "aria-label": `${p.title} — open the live site`,
                   }
                 : {})}
             >

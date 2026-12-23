@@ -171,11 +171,12 @@ export const projects: Project[] = [
     bullets: [
       "Built a Python-based voice assistant enabling users to communicate naturally with AI through voice and receive AI-generated responses, simulating basic customer-care conversations.",
       "Integrated speech input and LLM-powered response generation using LangChain for interactive question-and-answer conversations and basic customer queries.",
-      "Developed the core conversational prototype; cloud deployment is currently pending.",
+      "Developed the core conversational prototype and deployed a live demo on Vercel.",
     ],
     tags: ["Python", "LangChain", "LLMs", "Speech Recognition"],
+    liveUrl: "https://voiceagent-lake.vercel.app/",
     featured: true,
-    status: "Prototype · cloud deployment pending",
+    status: "Prototype · live demo",
   },
 ];
 
