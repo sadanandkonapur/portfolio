@@ -528,20 +528,27 @@ h4 {
   gap: 12px;
   margin-top: 28px;
 }
-.recruiter-facts > div {
+/* One simple card (no shadow) with thin divider lines between the facts. */
+.recruiter-facts {
   border: 1px solid var(--border);
-  border-top: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  padding: 18px;
-  box-shadow: 0 8px 24px rgba(21, 22, 25, 0.035);
+  background: var(--card);
+  padding: 22px 24px;
+}
+.recruiter-facts > div {
+  padding: 2px 20px;
+  border-left: 1px solid var(--border);
+}
+.recruiter-facts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 .recruiter-facts dt {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .recruiter-facts dd {
   line-height: 1.45;
@@ -858,16 +865,31 @@ h4 {
   font-size: 14px;
 }
 
+/* Narrower screens: a list with the label on the left and the value on the right. */
 @media (max-width: 1050px) {
   .recruiter-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 4px 20px;
+  }
+  .recruiter-facts > div,
+  .recruiter-facts > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(130px, 34%) 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .recruiter-facts > div:last-child {
+    border-bottom: 0;
+  }
+  .recruiter-facts dt {
+    margin-bottom: 0;
   }
 }
 @media (max-width: 720px) {
-  .recruiter-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
   .recruiter-facts dd {
     font-size: 15px;
   }
@@ -1405,9 +1427,6 @@ object {
     padding: 22px 18px;
     border-radius: 18px;
   }
-  .recruiter-facts > div {
-    padding: 14px;
-  }
   .footer {
     padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }
@@ -1418,7 +1437,12 @@ object {
 
 @media (max-width: 359px) {
   .recruiter-facts {
+    padding: 4px 16px;
+  }
+  .recruiter-facts > div,
+  .recruiter-facts > div:first-child {
     grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 @media (max-width: 380px) {
